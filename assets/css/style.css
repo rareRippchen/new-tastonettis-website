@@ -1,6 +1,6 @@
 /* ==========================================================================
    Tastonettis – Stylesheet
-   Helles & dunkles Design, wechselt automatisch per prefers-color-scheme.
+   Helles & dunkles Design: automatisch nach Systemeinstellung, per Button umschaltbar (data-theme).
    Keine externen Schriftarten (DSGVO) – es wird der System-Font genutzt.
    ========================================================================== */
 
@@ -26,11 +26,12 @@
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
+/* Dunkel: per Systemeinstellung (sofern nicht „hell“ gewählt) oder per Button (data-theme="dark"). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --brand: #ff6369;          /* heller, damit rote Texte auf den dunklen Flächen gut lesbar sind (≥ 4,5:1) */
     --brand-strong: #ed1c24;
     --brand-soft: rgba(237, 28, 36, .16);
@@ -45,7 +46,25 @@
     --shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.22);
     --shadow-lg: 0 2px 6px rgba(0,0,0,.25), 0 24px 48px rgba(0,0,0,.32);
     --header-bg: rgba(33,34,40,.82);
+    color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --brand: #ff6369;          /* heller, damit rote Texte auf den dunklen Flächen gut lesbar sind (≥ 4,5:1) */
+  --brand-strong: #ed1c24;
+  --brand-soft: rgba(237, 28, 36, .16);
+
+  --bg: #212228;
+  --bg-alt: #292a31;
+  --surface: #2f3038;
+  --surface-2: #383a43;
+  --text: #f4f3f1;
+  --text-muted: #b9b8bf;
+  --border: #42444d;
+  --shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.22);
+  --shadow-lg: 0 2px 6px rgba(0,0,0,.25), 0 24px 48px rgba(0,0,0,.32);
+  --header-bg: rgba(33,34,40,.82);
+  color-scheme: dark;
 }
 
 /* ---------- Basis ---------- */
@@ -675,6 +694,35 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 
 /* Darkmode: rote Buttons beim Hover dunkler statt heller, damit die weiße Schrift lesbar bleibt */
 @media (prefers-color-scheme: dark) {
-  .btn-primary:hover, .nav-menu .nav-cta a:hover, .video-play:hover, .spin-controls button:hover,
-  .socials a:hover, .to-top:hover, .lightbox button:hover { background: #c8141b; border-color: #c8141b; color: #fff; }
+  :root:not([data-theme="light"]) .btn-primary:hover,
+  :root:not([data-theme="light"]) .nav-menu .nav-cta a:hover,
+  :root:not([data-theme="light"]) .video-play:hover,
+  :root:not([data-theme="light"]) .spin-controls button:hover,
+  :root:not([data-theme="light"]) .socials a:hover,
+  :root:not([data-theme="light"]) .to-top:hover,
+  :root:not([data-theme="light"]) .lightbox button:hover { background: #c8141b; border-color: #c8141b; color: #fff; }
 }
+:root[data-theme="dark"] .btn-primary:hover,
+:root[data-theme="dark"] .nav-menu .nav-cta a:hover,
+:root[data-theme="dark"] .video-play:hover,
+:root[data-theme="dark"] .spin-controls button:hover,
+:root[data-theme="dark"] .socials a:hover,
+:root[data-theme="dark"] .to-top:hover,
+:root[data-theme="dark"] .lightbox button:hover { background: #c8141b; border-color: #c8141b; color: #fff; }
+
+/* ---------- Hell/Dunkel-Umschalter ---------- */
+[hidden] { display: none !important; }
+.nav { justify-content: flex-start; gap: .6rem; }
+.brand { margin-right: auto; }
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text); cursor: pointer;
+  transition: border-color .2s, color .2s; -webkit-tap-highlight-color: transparent;
+}
+.theme-toggle:hover { border-color: var(--brand); color: var(--brand); }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle[aria-pressed="true"] .icon-sun { display: block; }
+.theme-toggle[aria-pressed="true"] .icon-moon { display: none; }
+@media (min-width: 961px) { .theme-toggle { order: 3; margin-left: .2rem; } .nav-menu { order: 2; } }

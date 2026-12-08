@@ -14,7 +14,9 @@ Statische Website (HTML/CSS/JS, kein Build-Schritt). Einfach den gesamten Ordner
 | `impressum.html`, `datenschutz.html` | Rechtstexte (1:1 aus den e-recht24-Dokumenten, Stand Datenschutz: Hosting bei netcup, YouTube im erweiterten Datenschutzmodus) |
 
 ## Design
-- Helles und dunkles Design, wechselt automatisch je nach Systemeinstellung (`prefers-color-scheme`).
+- Helles und dunkles Design: automatisch nach Systemeinstellung (`prefers-color-scheme`), zusätzlich per
+  Mond/Sonnen-Button oben rechts umschaltbar (`assets/js/theme.js`, wie auf der Weihnachtsseite). Die manuelle Wahl
+  wird ohne Cookies/localStorage nur als `?theme=dark` bzw. `?theme=light` an interne Links weitergegeben.
 - Akzentfarbe `#ed1c24` (Logofarbe), definiert in `assets/css/style.css` (`--brand`).
 - Keine externen Schriftarten, Skripte oder Tracker.
 
@@ -28,8 +30,14 @@ Vorschaubild unter `assets/img/video/VIDEO-ID.jpg` ablegen.
 
 ## Caching / Versionsnummern
 CSS und JavaScript werden mit einer Versionsnummer eingebunden (`style.css?v=…`, `main.js?v=…`).
-Wer `assets/css/style.css` oder `assets/js/main.js` ändert, muss diese Nummer in **allen** HTML-Dateien
-anpassen (beliebiger neuer Wert). Sonst zeigen manche Browser (z. B. Firefox) weiter die alte Datei aus dem Cache.
+Nach jeder Änderung an einer CSS- oder JS-Datei einmal ausführen:
+
+```bash
+python3 scripts/asset-versions.py
+```
+
+Das Skript setzt in **allen** HTML-Dateien neue Versionsnummern. Sonst zeigen manche Browser (z. B. Firefox)
+weiter die alte Datei aus dem Cache.
 Die `.htaccess` sorgt auf Apache-Servern dafür, dass HTML-Seiten immer frisch geladen werden.
 
 ## Electronic Press Kit (EPK)
