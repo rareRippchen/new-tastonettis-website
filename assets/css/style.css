@@ -541,40 +541,8 @@ figcaption { font-size: .9rem; color: var(--text-muted); margin-top: .7rem; }
 }
 .disc strong { font-size: .98rem; line-height: 1.3; }
 .disc > span:last-child { font-size: .85rem; color: var(--text-muted); }
-.disc-cover--secret, .teaser-cd-art {
-  display: grid; place-items: center; color: #fff; font-family: var(--font-display); font-weight: 800;
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255,255,255,.25), transparent 40%),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 10px, transparent 10px 18px),
-    linear-gradient(135deg, #ed1c24, #8f0e14);
-}
-.disc-cover--secret { font-size: 3.5rem; }
 .cover-bonus { position: relative; }
 .cover-bonus span { right: 1rem; bottom: 1rem; font-size: .9rem; padding: .35rem .9rem; }
-
-.teaser-cd {
-  padding: clamp(1.5rem, 4vw, 3rem); border-radius: calc(var(--radius) + 4px);
-  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
-  margin-bottom: clamp(4rem, 9vw, 7rem); position: relative; overflow: hidden;
-}
-.teaser-cd::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #ed1c24, #b3121a); }
-.teaser-cd-head { display: grid; grid-template-columns: 200px 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
-.teaser-cd-head p:last-child { margin-bottom: 0; }
-.teaser-cd-art { aspect-ratio: 1; border-radius: var(--radius); font-size: 6rem; box-shadow: var(--shadow-lg); }
-.teaser-cd-art span { animation: wobble 3s ease-in-out infinite; }
-@keyframes wobble { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) scale(1.05); } }
-@media (max-width: 640px) { .teaser-cd-head { grid-template-columns: 1fr; } .teaser-cd-art { max-width: 160px; } }
-
-.countdown { margin-top: 2rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--radius); background: var(--bg-alt); text-align: center; }
-.countdown-label { font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .1em; font-size: .82rem; margin-bottom: 1rem; }
-.countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.5rem, 2vw, 1rem); max-width: 640px; margin-inline: auto; }
-.countdown-grid div { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem .5rem; }
-.countdown-grid strong {
-  display: block; font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums;
-  font-size: clamp(1.8rem, 6vw, 3.2rem); line-height: 1; color: var(--brand);
-}
-.countdown-grid span { display: block; margin-top: .4rem; font-size: .85rem; color: var(--text-muted); }
-.countdown-done { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--brand); margin: 0; }
 
 .teaser-cd-gap { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; font-size: .9rem; color: var(--text-muted); }
 .teaser-cd-gap > span:not(.teaser-cd-line) { display: flex; flex-direction: column; flex: none; }
@@ -599,13 +567,10 @@ figcaption { font-size: .9rem; color: var(--text-muted); margin-top: .7rem; }
 .price strong { display: block; font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1; color: var(--brand); font-weight: 800; margin-bottom: .4rem; }
 .price span { color: var(--text-muted); font-size: .95rem; }
 @media (max-width: 480px) {
-  .countdown-grid div { padding: .8rem .2rem; }
-  .countdown-grid span { font-size: .68rem; }
   .teaser-cd-gap { font-size: .78rem; gap: .6rem; }
   .teaser-cd-gap strong { font-size: 1.1rem; }
   .teaser-cd-line em { font-size: .75rem; padding: .2rem .6rem; }
 }
-#neue-cd .teaser-cd { margin-bottom: 0; }
 
 /* ---------- Buchung: Eckdaten & Technik ---------- */
 .spec-card h3 { margin-bottom: 1.2rem; }
@@ -648,7 +613,7 @@ figcaption { font-size: .9rem; color: var(--text-muted); margin-top: .7rem; }
 .copy-box .copied { border-color: var(--brand); color: var(--brand); }
 .epk-disco { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .8rem; }
 .epk-disco li { display: flex; gap: 1rem; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .7rem; }
-.epk-disco img, .epk-disco .epk-secret { width: 64px; height: 64px; flex: none; border-radius: 8px; object-fit: cover; margin: 0; box-shadow: none; font-size: 1.8rem; }
+.epk-disco img { width: 64px; height: 64px; flex: none; border-radius: 8px; object-fit: cover; margin: 0; box-shadow: none; font-size: 1.8rem; }
 .epk-disco div { display: flex; flex-direction: column; min-width: 0; }
 .epk-disco span { font-size: .85rem; color: var(--brand); font-weight: 600; }
 .epk-disco small { font-size: .85rem; color: var(--text-muted); }
@@ -726,3 +691,20 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .theme-toggle[aria-pressed="true"] .icon-sun { display: block; }
 .theme-toggle[aria-pressed="true"] .icon-moon { display: none; }
 @media (min-width: 961px) { .theme-toggle { order: 3; margin-left: .2rem; } .nav-menu { order: 2; } }
+
+/* ---------- Neues Album „EinUndZwanzig“ ---------- */
+.new-album {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+}
+.new-album::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #ed1c24, #b3121a); }
+.new-album-cover { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.new-album-cover img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.new-album-body h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: .4em; }
+.new-album .teaser-cd-gap { grid-column: 1 / -1; margin-top: 0; }
+.tracklist--compact { margin: 1.2rem 0 1.5rem; }
+.tracklist--compact li { padding: .5rem 1rem; font-size: .95rem; }
+.teaser-cd-gap--standalone { max-width: 720px; margin: clamp(2.5rem, 6vw, 4rem) auto 0; }
+.album--new + .teaser-cd-gap--standalone + .album { margin-top: clamp(2.5rem, 6vw, 4rem); }
+@media (max-width: 860px) { .new-album { grid-template-columns: 1fr; } .new-album-cover { max-width: 420px; } }
