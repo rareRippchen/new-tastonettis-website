@@ -706,5 +706,27 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .tracklist--compact { margin: 1.2rem 0 1.5rem; }
 .tracklist--compact li { padding: .5rem 1rem; font-size: .95rem; }
 .teaser-cd-gap--standalone { max-width: 720px; margin: clamp(2.5rem, 6vw, 4rem) auto 0; }
-.album--new + .teaser-cd-gap--standalone + .album { margin-top: clamp(2.5rem, 6vw, 4rem); }
+/* Zeitstrahl unter jedem Album → „einundzwanzig“ */
+.album + .teaser-cd-gap--standalone { margin-top: clamp(2rem, 5vw, 3rem); }
+.teaser-cd-gap--standalone + .album { margin-top: clamp(3.5rem, 8vw, 6rem); }
 @media (max-width: 860px) { .new-album { grid-template-columns: 1fr; } .new-album-cover { max-width: 420px; } }
+
+/* ---------- Streaming-Logos ---------- */
+.stream-links { gap: .55rem; }
+.stream-icon {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+  transition: transform .15s ease, border-color .2s;
+}
+.stream-icon:hover { transform: translateY(-2px); border-color: var(--brand); }
+.stream-icon img { width: 22px; height: 22px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stream-icon .icon-mono { filter: invert(1); } }
+:root[data-theme="dark"] .stream-icon .icon-mono { filter: invert(1); }
+
+/* ---------- Referenzen (Orchesterseite) ---------- */
+.ref-card h3 { margin-bottom: .3rem; }
+.ref-card .tags { gap: .4rem; }
+.ref-highlights { margin: 1rem 0 1.1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--border); }
+.ref-highlights .tag { font-size: .88rem; }
+.ref-all .tag { font-size: .8rem; padding: .25rem .7rem; font-weight: 500; }
+.ref-all .tag--more { background: none; border-style: dashed; }
