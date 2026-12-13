@@ -706,9 +706,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .tracklist--compact { margin: 1.2rem 0 1.5rem; }
 .tracklist--compact li { padding: .5rem 1rem; font-size: .95rem; }
 .teaser-cd-gap--standalone { max-width: 720px; margin: clamp(2.5rem, 6vw, 4rem) auto 0; }
-/* Zeitstrahl unter jedem Album → „einundzwanzig“ */
-.album + .teaser-cd-gap--standalone { margin-top: clamp(2rem, 5vw, 3rem); }
-.teaser-cd-gap--standalone + .album { margin-top: clamp(3.5rem, 8vw, 6rem); }
+/* Zeitstrahl über jedem Album → „einundzwanzig“ */
+.album + .teaser-cd-gap--standalone { margin-top: clamp(4rem, 9vw, 7rem); }
+.teaser-cd-gap--standalone + .album { margin-top: clamp(1.75rem, 4vw, 2.75rem); }
 @media (max-width: 860px) { .new-album { grid-template-columns: 1fr; } .new-album-cover { max-width: 420px; } }
 
 /* ---------- Streaming-Logos ---------- */
@@ -730,3 +730,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .ref-highlights .tag { font-size: .88rem; }
 .ref-all .tag { font-size: .8rem; padding: .25rem .7rem; font-weight: 500; }
 .ref-all .tag--more { background: none; border-style: dashed; }
+
+/* Anklickbare Bilder (Lightbox) */
+a[data-lightbox] { cursor: zoom-in; }
+.zoom { display: block; height: 100%; }
+.zoom img { transition: transform .4s ease; }
+.zoom:hover img { transform: scale(1.03); }
+.photo, .new-album-cover { overflow: hidden; }
