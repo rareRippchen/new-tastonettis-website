@@ -737,3 +737,5 @@ a[data-lightbox] { cursor: zoom-in; }
 .zoom img { transition: transform .4s ease; }
 .zoom:hover img { transform: scale(1.03); }
 .photo, .new-album-cover { overflow: hidden; }
+.new-album .tracklist--compact { margin-bottom: 1rem; }
+.new-album .stream-links { margin-bottom: 1.5rem; }
